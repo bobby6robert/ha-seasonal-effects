@@ -722,9 +722,9 @@ function seInWindow(t, from, to) {
         if (has('sleigh') && !sleigh && t > nextSleigh) { const k = Math.random() < .5 ? 1 : -1; sleigh = { k, x: k > 0 ? -260 : W + 260, y0: rand(H * .12, H * .3), phase: 0 }; }
         if (sleigh) {
           sleigh.x += sleigh.k * 3.2 * dt; sleigh.phase += .03 * dt; const y = sleigh.y0 + Math.sin(sleigh.phase) * 22;
-          ctx.save(); ctx.translate(sleigh.x, y); if (sleigh.k < 0) ctx.scale(-1, 1);
-          ['🦌', '🦌', '🦌', '🛷'].forEach((ch, i) => { const im = emoji(ch, 34); ctx.drawImage(im, -i * 46 - im.width / 2, Math.sin(sleigh.phase + i * .6) * 4 - im.height / 2); });
-          const santa = emoji('🎅', 26); ctx.drawImage(santa, -3 * 46 - santa.width / 2 + 4, -24 - santa.height / 2 + 6);
+          ctx.save(); ctx.translate(sleigh.x, y); if (sleigh.k > 0) ctx.scale(-1, 1);
+          ['🦌', '🦌', '🦌', '🛷'].forEach((ch, i) => { const im = emoji(ch, 34); ctx.drawImage(im, i * 46 - im.width / 2, Math.sin(sleigh.phase + i * .6) * 4 - im.height / 2); });
+          const santa = emoji('🎅', 26); ctx.drawImage(santa, 3 * 46 - santa.width / 2 + 4, -24 - santa.height / 2 + 6);
           ctx.restore();
           const tail = sleigh.x - sleigh.k * 3 * 46;
           for (let i = 0; i < 3 * Q; i++) sparks.push({ x: tail + rand(-6, 6), y: y + rand(-4, 12), vx: -sleigh.k * rand(.2, 1), vy: rand(-.3, .6), z: 1, c: pick(['rgba(255,230,120,.9)', 'rgba(255,255,255,.9)', 'rgba(150,220,255,.9)']) });
