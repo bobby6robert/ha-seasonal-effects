@@ -544,7 +544,7 @@ function seInWindow(t, from, to) {
   .se-flash.on{animation:seFlash 1.1s ease-out}
   @keyframes seFlash{0%{opacity:0}5%{opacity:.9}12%{opacity:.1}18%{opacity:.75}100%{opacity:0}}
   .se-glow{position:absolute;inset:0}
-  .se-garland{position:absolute;left:0;right:0;top:56px;height:46px}
+  .se-garland{position:absolute;left:0;right:0;top:calc(56px + max(0px, env(safe-area-inset-top, 0px) - 5px));height:46px}
   .se-bulb{position:absolute;width:10px;height:14px;border-radius:50% 50% 45% 45%;animation:seBlink 1.6s infinite alternate}
   @keyframes seBlink{from{opacity:.35;filter:brightness(.7)}to{opacity:1;filter:brightness(1.35)}}
   .se-snowbank{position:absolute;left:0;right:0;bottom:0;height:0;transition:height 90s linear;
@@ -722,8 +722,8 @@ function seInWindow(t, from, to) {
         if (sleigh) {
           sleigh.x += sleigh.k * 3.2 * dt; sleigh.phase += .03 * dt; const y = sleigh.y0 + Math.sin(sleigh.phase) * 22;
           ctx.save(); ctx.translate(sleigh.x, y); if (sleigh.k < 0) ctx.scale(-1, 1);
-          ['🦌', '🦌', '🦌', '🛷'].forEach((ch, i) => { const im = emoji(ch, 34); ctx.drawImage(im, -i * 46 - im.width / 2, Math.sin(sleigh.phase + i * .6) * 4 - im.height / 2); });
-          const santa = emoji('🎅', 26); ctx.drawImage(santa, -3 * 46 - santa.width / 2 + 4, -24 - santa.height / 2 + 6);
+          ['🦌', '🦌', '🦌', '🛷'].forEach((ch, i) => { const im = emoji(ch, 34); const yy = Math.sin(sleigh.phase + i * .6) * 4 - im.height / 2; ctx.save(); ctx.translate(-i * 46, 0); ctx.scale(-1, 1); ctx.drawImage(im, -im.width / 2, yy); ctx.restore(); });
+          const santa = emoji('🎅', 26); ctx.save(); ctx.translate(-3 * 46 + 4, 0); ctx.scale(-1, 1); ctx.drawImage(santa, -santa.width / 2, -24 - santa.height / 2 + 6); ctx.restore();
           ctx.restore();
           const tail = sleigh.x - sleigh.k * 3 * 46;
           for (let i = 0; i < 3 * Q; i++) sparks.push({ x: tail + rand(-6, 6), y: y + rand(-4, 12), vx: -sleigh.k * rand(.2, 1), vy: rand(-.3, .6), z: 1, c: pick(['rgba(255,230,120,.9)', 'rgba(255,255,255,.9)', 'rgba(150,220,255,.9)']) });
